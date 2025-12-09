@@ -2,18 +2,20 @@
 
 import { useAuth } from "@/contexts/auth-context"
 import { Button } from "@/components/ui/button"
-import { Scissors, LogOut, User } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { LogOut, Scissors, User } from "lucide-react"
 import { useRouter } from "next/navigation"
 
-export function Navbar() {
+/**
+ * Renders the main navigation bar with branding, user details, and actions.
+ */
+export function Navbar(): JSX.Element {
   const { user, logout } = useAuth()
   const router = useRouter()
-
   const handleLogout = () => {
     logout()
     router.push("/login")
   }
-
   return (
     <nav className="border-b border-border bg-card">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -29,6 +31,7 @@ export function Navbar() {
           </div>
         </div>
         <div className="flex items-center gap-4">
+          <ThemeToggle />
           <div className="flex items-center gap-2 text-sm">
             <User className="h-4 w-4 text-muted-foreground" />
             <span className="text-foreground">{user?.fullName}</span>
